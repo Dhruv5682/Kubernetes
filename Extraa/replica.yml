@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  labels:
+    app: nginx-dev
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: nginx-dev
+  template:
+    metadata:
+      name: frontend
+      labels:
+        name: frontend
+        app: nginx-dev
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
